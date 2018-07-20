@@ -25,7 +25,22 @@ The step management is more complex:
 
 The `SteppedModal` component displays successively every steps given as a parameter. A list of object with the following format is expected: 
 
+| Name          | Type       | Required | Description                                                                                                           |
+|---------------|------------|----------|-----------------------------------------------------------------------------------------------------------------------|
+| `title`       | `string`   | true     | Title of the modal                                                                                                    |
+| `mustSucceed` | `boolean`  | false    | If the modal must succeed. If true, the only possibility to close the step the modal is to click on the submit button |
+| `component`   | `Function` | true     | A function which returns a component.                                                                                 |
 
+The component function takes one property parameter, and returns the component. The different properties are: 
+
+| Name             | Type       | Description                                                                                                       |
+|------------------|------------|-------------------------------------------------------------------------------------------------------------------|
+| `onNextStep`     | `Function` | Triggers the next step. This is considered as a success.                                                          |
+| `onPreviousStep` | `Function` | Triggers the previous step. This is not considered a success, therefore it will not succeed if cancel is forbidden (`onNextStep` to true or `forbidCancel` called. If first step, it closes the modal.                 |
+| `onSkipStep`     | `Function` | Skips the current step, reusing the last action (back if the user arrives on the step using a back action).       |
+| `onReset`        | `Function` | Resets the whole process. Accepts a message as a parameter, that will be given to the next initial step.          |
+| `forbidCancel`   | `Function` | Prevents the user to click on previous or leave the modal. This is usefull to prevent cancelling after an action. |
+| `message`        | `string`   | A message.                                                                                                        |
 
 
 ## Preventing the closure of the modal
