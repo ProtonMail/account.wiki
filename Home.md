@@ -7,5 +7,5 @@ Components that can be reused:
 
 ### Modal 
 
-* Modal
-* SteppedModal
+* [Modal](Modal)
+* [SteppedModal](SteppedModal)
