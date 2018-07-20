@@ -1,1 +1,3 @@
 Components usages
+
+[Modal](Modal)
