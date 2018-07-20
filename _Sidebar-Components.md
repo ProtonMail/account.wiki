@@ -1,3 +1,3 @@
 Components usages
 
-[Modal](Modal)
+* [Modal](Modal)
