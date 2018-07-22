@@ -16,5 +16,5 @@ Components that can be reused:
 
 The notification dispatcher can be used to dispatch a new notification, the notification stack displays them. 
 
-* [Notification dispatcher](Notification dispatcher)
+* [Notification dispatcher](NotificationDispatcher)
 * [NotificationStack](NotificationStack)
