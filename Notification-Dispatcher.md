@@ -1,4 +1,4 @@
-#Notification dispatcher
+# Notification dispatcher
 
 `src/helpers/notification.js`
 
