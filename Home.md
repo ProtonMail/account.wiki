@@ -9,3 +9,12 @@ Components that can be reused:
 
 * [Modal](Modal)
 * [SteppedModal](SteppedModal)
+* [ScopeModal](ScopeModal)
+* [ConfirmModal](ConfirmModal) 
+
+### Notification management
+
+The notification dispatcher can be used to dispatch a new notification, the notification stack displays them. 
+
+* [Notification dispatcher](Notification dispatcher)
+* [NotificationStack](NotificationStack)
