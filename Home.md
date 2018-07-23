@@ -3,6 +3,9 @@ Welcome to the account wiki!
 ## Auth process
 
 * [U2F](U2F)
+## Settings: 
+
+* [Updating recovery codes](Update-Recovery-Codes)
 
 ## Components: 
 
