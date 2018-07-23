@@ -29,6 +29,14 @@ The registration process stars on the page `/settings/security`, when the user c
 5. 
 6. display the new codes
 
-During the step 3 are made all the U2F related actions. This is done through the action `actions/settings/addU2FKey::addU2FKeyRegister`. Three steps are performed (1. first the U2F registration challenge, 2. send the challenge to the U2F API, 3. forward the response to the API). The state is updated during these steps, so that the modal view can be updated. The last step provides the new user settings, and the new recovery codes. 
+During the step 3 are made all the U2F related actions. This is done through the action `src/actions/settings/addU2FKey::addU2FKeyRegister`. Three steps are performed (1. first the U2F registration challenge, 2. send the challenge to the U2F API, 3. forward the response to the API). The state is updated during these steps, so that the modal view can be updated. The last step provides the new user settings, and the new recovery codes. 
 
 ## The Authentication process
+
+The authentication process is more or less the same as authentication without U2F. 
+First, the user is asked her username  and her password. Using this, the route `auth/info` is called. If U2F is enabled, the challenge will be computed, and given as a parameter in this route. 
+If this parameter exists, the U2F API is called. Then the response is included in the `auth` route.
+
+Regarding the scope process, deeper modifications are needed. The `auth/info` route was initially called after the user enters his credentials, but it is no longer possible: the parameter are needed to give the challenge to the U2F API. Therefore, this route is now called before the user presses the send button. 
+
+ 
