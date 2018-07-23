@@ -35,8 +35,9 @@ During the step 3 are made all the U2F related actions. This is done through the
 
 The authentication process is more or less the same as authentication without U2F. 
 First, the user is asked her username  and her password. Using this, the route `auth/info` is called. If U2F is enabled, the challenge will be computed, and given as a parameter in this route. 
-If this parameter exists, the U2F API is called. Then the response is included in the `auth` route.
+If this parameter exists, the component `formU2FLogin` is mounted, which triggers the call to the U2F API. Then the response is included in the `auth` route.
 
-Regarding the scope process, deeper modifications are needed. The `auth/info` route was initially called after the user enters his credentials, but it is no longer possible: the parameter are needed to give the challenge to the U2F API. Therefore, this route is now called before the user presses the send button. 
+The unlocking process for the scope is done in a modal. When the component `ScopeFormModal` is mounted, the route `auth.info` is called, using the already stored information. This is done through the action `scope.unscopeInitAction`. 
+Then, if the U2F challenge is present, a button is provided: once clicked, the U2F API is called. Indeed, the user may have started to type her password when the response the `auth/info` route arrives, and it can be confusing to interupt her by asking her to press the U2F key (especially on Firefox, where a dropdown menu is opened in this case). 
 
  
