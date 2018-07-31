@@ -12,7 +12,7 @@ The `SteppedModal` component uses the [Modal](Modal) component. Some properties 
 | `onRequestClose` | `Function`                   | true     | Called once the modal can be closed. Similar to `Modal.onRequestClose`.                                                                         |
 | `onAfterOpen`    | `Function`                   | false    | Called after the modal is opened                                                                                                                |
 | `isOpen`         | `boolean`                    | false    | If the SteppedModal should be open (see Modal documentation)                                                                                           |
-| `beforeDismiss`  | `Function (success) => void` | false    | Called either when the `SteppedModal` is closed or when it is reset. The method has one parameter, true if the modal is closed after a success. |
+| `beforeDismiss`  | `Function (success, reset) => void` | false    | Called either when the `SteppedModal` is closed or when it is reset. The method has two parameter, the first is true if the modal is closed after a success, the second is true if the modal is being resetting. |
 
 The function `beforeDismiss` can be used to reset a state. It is called before `onRequestClose`, or when the modal is reset (after a scope failure for example). 
 
@@ -57,7 +57,7 @@ Some modal are predefined, and can be easily reused:
 
 ## Example: 
 
-For a complete example, please refer to the `AssU2FKeyModal`. Here is a simplified version. 
+For a complete example, please refer to the `AddU2FKeyModal`. Here is a simplified version. 
 
 * The SteppedModal component is mounted:  
 
